@@ -68,7 +68,9 @@ Now you can use some code similar to the [ConnectActivity](https://github.com/Of
            resetUIForConnect();
         }
      }
-  });```
+  });
+```
+
 ## Implement the `onActivityResult` method ##
 
 In the activity where you want to connect to Office 365, implement the onActivityResult method. Here is some example code:
