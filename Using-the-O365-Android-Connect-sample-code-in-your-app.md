@@ -7,7 +7,7 @@ The main steps that you have to take to get your app connected are:
 Copy the following line to the [build.gradle](https://github.com/OfficeDev/O365-Android-Connect/blob/master/app/build.gradle) file of your app module.
 ```java
 // Azure Active Directory Library
-compile 'com.microsoft.aad', name: 'adal', version: '1.1.7'
+compile 'com.microsoft.aad:adal:1.1.7'
 ```
 ## Request permissions in the app manifest ##
 
