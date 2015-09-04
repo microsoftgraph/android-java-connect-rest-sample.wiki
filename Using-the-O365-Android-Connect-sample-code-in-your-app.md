@@ -85,64 +85,10 @@ In the activity where you want to connect to Office 365, implement the onActivit
                 .onActivityResult(requestCode, resultCode, data);
     }
 
-## Get the discovery info for the service that you want to access ##
+## Get the access token for the Unified API endpoint##
+To make a REST call to the Unified API you need the access token.
+```java
+AuthenticationManager.getInstance().getAccessToken()
+```
 
-Copy the [DiscoveryController](https://github.com/OfficeDev/O365-Android-Connect/blob/master/app/src/main/java/com/microsoft/office365/connect/DiscoveryController.java "DiscoveryController") class to your app module. Make sure to update the namespace to that of your module.
-
-This class provides a helper method to obtain the Office 365 service information that you can use to create a client object. Here is some example code from the [SendMailActivity](https://github.com/OfficeDev/O365-Android-Connect/blob/master/app/src/main/java/com/microsoft/office365/connect/SendMailActivity.java) class.
-
-    final SettableFuture<ServiceInfo> serviceDiscovered;
-
-    serviceDiscovered = DiscoveryController
-            .getInstance()
-            .getServiceInfo(Constants.MAIL_CAPABILITY);
-
-    Futures.addCallback(serviceDiscovered,
-            new FutureCallback<ServiceInfo>() {
-                @Override
-                public void onSuccess(ServiceInfo serviceInfo) {
-                    Log.i(TAG, "onSendMailButtonClick - Mail service discovered");
-
-                @Override
-                public void onFailure(final Throwable t) {
-                    Log.e(TAG, "onSendMailButtonClick - " + t.getMessage());
-                }
-            });
-
-
-## Get and use a client object ##
-
-Finally, you can create a client object. You can find the code that creates and uses the client object in the [MailController](https://github.com/OfficeDev/O365-Android-Connect/blob/master/app/src/main/java/com/microsoft/office365/connect/MailController.java) class.
-
-Here is the code that creates the client object:
-
-    AuthenticationManager.getInstance().setResourceId(mServiceResourceId);
-    ADALDependencyResolver dependencyResolver = (ADALDependencyResolver) AuthenticationManager
-            .getInstance()
-            .getDependencyResolver();
-
-	// You obtain the mServiceEndpointUri from the previous step, 
-	// get the discovery info for the service that you want to access.
-    OutlookClient mailClient = new OutlookClient(mServiceEndpointUri, dependencyResolver);
-
-And here is how you can use the client object:
-
-    // Contact the Office 365 service and try to deliver the message.
-    ListenableFuture<Integer> mailSent = mailClient
-            .getMe()
-            .getOperations()
-            .sendMail(messageToSend, true);
-    Futures.addCallback(mailSent,
-            new FutureCallback<Integer>() {
-                @Override
-                public void onSuccess(Integer mailItemId) {
-                    Log.i(TAG, "sendMail - Email sent");
-                    result.set(true);
-                }
-
-                @Override
-                public void onFailure(Throwable t) {
-                    Log.e(TAG, "sendMail - " + t.getMessage());
-                    result.setException(t);
-                }
-            });
+todo: add example of calling to send an email from the endpoint.
