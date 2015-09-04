@@ -22,12 +22,12 @@ Your app requires the following permission to call into Office 365 services. Cop
 The Connect sample relies on a Java interface to store and retrieve information required to connect to Office 365. Create a [Constants.java](https://github.com/OfficeDev/O365-Android-Connect/blob/master/app/src/main/java/com/microsoft/office365/connect/Constants.java) file with the following code:
 
 ```java
-public static final String AUTHORITY_URL = "https://login.microsoftonline.com/common";
+static final String AUTHORITY_URL = "https://login.microsoftonline.com/common";
 // Update these two constants with the values for your application:
-public static final String CLIENT_ID = "<Your client id here>";
-public static final String REDIRECT_URI = "<Your redirect URI here>";
-public static final String UNIFIED_API_ENDPOINT = "https://graph.microsoft.com/beta/";
-public static final String UNIFIED_ENDPOINT_RESOURCE_ID = "https://graph.microsoft.com/";
+static final String CLIENT_ID = "<Your client id here>";
+static final String REDIRECT_URI = "<Your redirect URI here>";
+static final String UNIFIED_API_ENDPOINT = "https://graph.microsoft.com/beta/";
+static final String UNIFIED_ENDPOINT_RESOURCE_ID = "https://graph.microsoft.com/";
 ```
 Make sure to update the CLIENT_ID and REDIRECT_URI variables with the values from your Azure app registration.
 
