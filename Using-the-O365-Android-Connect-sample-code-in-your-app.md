@@ -37,35 +37,38 @@ Copy the [AuthenticationManager](https://github.com/OfficeDev/O365-Android-Unifi
 
 Now you can use some code similar to the [ConnectActivity](https://github.com/OfficeDev/O365-Android-Unified-API-Connect/blob/master/app/src/main/java/com/microsoft/office365/connect/ConnectActivity.java) class whenever you want to connect to Office 365.
 ```java
-    AuthenticationManager.getInstance().setContextActivity(this);
-    AuthenticationManager.getInstance().connect(
-             new AuthenticationCallback<AuthenticationResult>() {
-       /**
-       * If the connection is successful, the activity extracts the username and
-       * displayableId values from the authentication result object and sends them
-       * to the SendDraftMail activity.
-       * @param result The authentication result object that contains information about
-       *               the user and the tokens.
-       */
-       @Override
-       public void onSuccess(AuthenticationResult result) {
-          Log.i(TAG, "onConnectButtonClick - Successfully connected to Office 365");
-          sendMailIntent.putExtra("givenName", result
-                                 .getUserInfo()
-                                 .getGivenName());
-          sendMailIntent.putExtra("displayableId", result
-                                 .getUserInfo()
-                                 .getDisplayableId());
-          startActivity(sendMailIntent);
-          resetUIForConnect();
-       }
-       @Override
-       public void onError(final Exception e) {
-          Log.e(TAG, "onCreate - " + e.getMessage());
-          showConnectErrorUI();
-       }
-    });
-```
+   AuthenticationManager.getInstance().setContextActivity(this);
+   AuthenticationManager.getInstance().connect(
+      new AuthenticationCallback<AuthenticationResult>() {
+      /**
+      * If the connection is successful, the activity extracts the username and
+      * displayableId values from the authentication result object and sends them
+      * to the SendDraftMail activity.
+      * @param result The authentication result object that contains information about
+      *               the user and the tokens.
+      */
+      @Override
+      public void onSuccess(AuthenticationResult result) {
+         Log.i(TAG, "onConnectButtonClick - Successfully connected to Office 365");
+         sendMailIntent.putExtra("givenName", result
+            .getUserInfo()
+            .getGivenName());
+         sendMailIntent.putExtra("displayableId", result
+           .getUserInfo()
+           .getDisplayableId());
+        startActivity(sendMailIntent);
+        resetUIForConnect();
+     }
+     @Override
+     public void onError(final Exception e) {
+        Log.e(TAG, "onCreate - " + e.getMessage());
+        if (!(e instanceof AuthenticationCancelError)) {
+           showConnectErrorUI();
+        } else {
+           resetUIForConnect();
+        }
+     }
+  });```
 ## Implement the `onActivityResult` method ##
 
 In the activity where you want to connect to Office 365, implement the onActivityResult method. Here is some example code:
