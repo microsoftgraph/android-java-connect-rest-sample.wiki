@@ -37,7 +37,6 @@ Copy the [AuthenticationManager](https://github.com/OfficeDev/O365-Android-Unifi
 
 Now you can use some code similar to the [ConnectActivity](https://github.com/OfficeDev/O365-Android-Unified-API-Connect/blob/master/app/src/main/java/com/microsoft/office365/connect/ConnectActivity.java) class whenever you want to connect to Office 365.
 ```java
-   final Intent sendMailIntent = new Intent(this, SendMailActivity.class);
    AuthenticationManager.getInstance().setContextActivity(this);
    AuthenticationManager.getInstance().connect(
       new AuthenticationCallback<AuthenticationResult>() {
