@@ -4,7 +4,7 @@ This article explains how a simple Android app connects a user to Office 365 and
 
 The following image shows the sample app send mail activity that appears after a user has connected to Office 365.
 
-![Office 365 Android Unified API Connect sample screenshot](./images/AndroidConnect.png)
+![Office 365 Android Unified API Connect sample screenshot](https://github.com/OfficeDev/office-content-pr/blob/master/rest-api/Microsoft.Graph/conceptual-topics/connect-step-by-step-walkthroughs/images/AndroidConnect.png)
 
 ## Overview
 
