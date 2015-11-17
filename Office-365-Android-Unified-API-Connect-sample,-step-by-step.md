@@ -1,22 +1,22 @@
-# Call the Microsoft Unified API in an Android app
+# Call the Microsoft Graph API in an Android app
 
 This article explains how a simple Android app connects a user to Office 365 and sends an email by making a REST call to the Microsoft Unified API. The [Office 365 Android Connect sample using Microsoft Unified Endpoint](https://github.com/OfficeDev/O365-Android-Unified-API-Connect-Preview) sample implements the concepts outlined in this article.
 
 The following image shows the sample app send mail activity that appears after a user has connected to Office 365.
 
-![Office 365 Android Unified API Connect sample screenshot](https://github.com/OfficeDev/office-content-pr/blob/master/rest-api/Microsoft.Graph/conceptual-topics/connect-step-by-step-walkthroughs/images/AndroidConnect.png)
+![Office 365 Android Microsoft Graph API Connect sample screenshot](https://github.com/OfficeDev/office-content-pr/blob/master/rest-api/Microsoft.Graph/conceptual-topics/connect-step-by-step-walkthroughs/images/AndroidConnect.png)
 
 ## Overview
 
-To call the Microsoft Unified API, the [Office 365 Android Connect sample](https://github.com/OfficeDev/O365-Android-Unified-API-Connect-Preview) completes the following tasks.
+To call the Microsoft Graph API, the [Office 365 Android Connect sample](https://github.com/OfficeDev/O365-Android-Microsoft-Graph-Connect) completes the following tasks.
 
 1. [Authenticate a user and get an access token by calling methods on the Azure Active Directory library.](#authenticate)
-2. [Creates a mail message request as a REST operation on the Microsoft Unified API endpoint.](#sendmail)
+2. [Creates a mail message request as a REST operation on the Microsoft Graph API endpoint.](#sendmail)
 
 <a name="register"/>
 ## Register the application in Azure Active Directory
 
-Before you can start working with Office 365, you need to register your application on Azure Active Directory and set permissions to use Microsoft Unified services.
+Before you can start working with Office 365, you need to register your application on Azure Active Directory and set permissions to use Microsoft Graph API services.
 
 See  [Manually register your app with Azure AD so it can access Office 365 APIs](https://msdn.microsoft.com/en-us/office/office365/howto/add-common-consent-manually) for instructions, keep in mind the following details.
 
@@ -54,7 +54,7 @@ The connect sample uses the Azure app registration values and a user's ID to aut
 * Prompted authentication. Used when a user ID is not cached in stored preferences on the Android device
 * Silent authentication. Used when a user ID is cached and prompting is not necessary.
 
-The [AuthenticationManager.java](https://github.com/OfficeDev/O365-Android-Unified-API-Connect-Preview/blob/master/app/src/main/java/com/microsoft/office365/connectunified/AuthenticationManager.java) class provides an `isConnected()` helper method to find any cached user ID and determine the authentication behavior to use.
+The [AuthenticationManager.java](https://github.com/OfficeDev/O365-Android-Microsoft-Graph-Connect/blob/master/app/src/main/java/com/microsoft/office365/connectunified/AuthenticationManager.java) class provides an `isConnected()` helper method to find any cached user ID and determine the authentication behavior to use.
 
 
 ```android
@@ -70,7 +70,7 @@ The [AuthenticationManager.java](https://github.com/OfficeDev/O365-Android-Unifi
 
 With either behavior, The ADAL authentication flow needs the client ID and redirect URL you get in the Azure registration process. The sample keeps these strings in source code and retrieves them before the authentication manager object authenticates the user.
 
-The [`Constants.java`](https://github.com/OfficeDev/O365-Android-Unified-API-Connect-Preview/blob/master/app/src/main/java/com/microsoft/office365/connectunified/Constants.java) interface exposes two static strings for client ID and redirect URL.
+The [`Constants.java`](https://github.com/OfficeDev/O365-Android-Microsoft-Graph-Connect/blob/master/app/src/main/java/com/microsoft/office365/connectunified/Constants.java) interface exposes two static strings for client ID and redirect URL.
 
 ```android
 interface Constants {
@@ -83,7 +83,7 @@ interface Constants {
 }
 ```
 ### Construct the AuthenticationManager class
-The [AuthenticationManager.java](https://github.com/OfficeDev/O365-Android-Unified-API-Connect-Preview/blob/master/app/src/main/java/com/microsoft/office365/connectunified/AuthenticationManager.java) constructor takes no arguments, but sets a class string field from the Constants.java file with the URL of the Unified endpoint. This resource string is used for both authentication behaviors.
+The [AuthenticationManager.java](https://github.com/OfficeDev/O365-Android-Microsoft-Graph-Connect/blob/master/app/src/main/java/com/microsoft/office365/connectunified/AuthenticationManager.java) constructor takes no arguments, but sets a class string field from the Constants.java file with the URL of the Unified endpoint. This resource string is used for both authentication behaviors.
 
 ```android
     private AuthenticationManager() {
@@ -93,7 +93,7 @@ The [AuthenticationManager.java](https://github.com/OfficeDev/O365-Android-Unifi
 
 ### Prompted authentication
 
-The [AuthenticationManager.java](https://github.com/OfficeDev/O365-Android-Unified-API-Connect-Preview/blob/master/app/src/main/java/com/microsoft/office365/connectunified/AuthenticationManager.java) class provides an `authenticatePrompt()` method to acquire the access token used for REST calls on the unified endpoint.
+The [AuthenticationManager.java](https://github.com/OfficeDev/O365-Android-Microsoft-Graph-Connect/blob/master/app/src/main/java/com/microsoft/office365/connectunified/AuthenticationManager.java) class provides an `authenticatePrompt()` method to acquire the access token used for REST calls on the unified endpoint.
 
 The ADAL library `acquireToken()` method is asynchronous. The method arguments include a reference to the context of the current activity along with the resource, client ID, and redirect URL. The current activity reference lets the ADAL library show a credential challenge page in the activity.
 If authentication succeeds, the ADAL library invokes the `onSuccess()` callback. This callback does two things
@@ -153,7 +153,7 @@ If authentication succeeds, the ADAL library invokes the `onSuccess()` callback.
 ```
 
 ###Silent authentication
-The The [AuthenticationManager.java](https://github.com/OfficeDev/O365-Android-Unified-API-Connect-Preview/blob/master/app/src/main/java/com/microsoft/office365/connectunified/AuthenticationManager.java) class provides an `authenticateSilent()` method to acquire the access token used for REST calls on the unified endpoint.
+The The [AuthenticationManager.java](https://github.com/OfficeDev/O365-Android-Microsoft-Graph-Connect/blob/master/app/src/main/java/com/microsoft/office365/connectunified/AuthenticationManager.java) class provides an `authenticateSilent()` method to acquire the access token used for REST calls on the unified endpoint.
 
 The ADAL library `acquireTokenSilent()` method is asynchronous. In addition to the Azure registration client ID and resource id, it takes the user ID that is stored in shared preferences. The helper method, `getUserId()` gets the
 User ID from storage.
@@ -204,10 +204,10 @@ If authentication succeeds, the `onSuccess()` method is invoked. `onSuccess` sto
 <a name="sendmail"/>
 ## Send an email message using Office 365
 
-After the user signs-in to Azure, the Connect sample shows the user an activity for sending a mail message. The Connect sample uses the [`UnifiedAPIController.java`](https://github.com/OfficeDev/O365-Android-Unified-API-Connect-Preview/blob/master/app/src/main/java/com/microsoft/office365/connectunified/UnifiedAPIController.java) class to send the message when the users clicks the Send mail button.
+After the user signs-in to Azure, the Connect sample shows the user an activity for sending a mail message. The Connect sample uses the [`UnifiedAPIController.java`](https://github.com/OfficeDev/O365-Android-Microsoft-Graph-Connect/blob/master/app/src/main/java/com/microsoft/office365/connectunified/UnifiedAPIController.java) class to send the message when the users clicks the Send mail button.
 
 ### REST adapter helper class
-The [RESTHelper.java](https://github.com/OfficeDev/O365-Android-Unified-API-Connect-Preview/blob/master/app/src/main/java/com/microsoft/office365/connectunified/RESTHelper.java) class provides a method for injecting an authorization header into every REST call the sample makes. It uses the access token provided by the authentication manager.
+The [RESTHelper.java](https://github.com/OfficeDev/O365-Android-Microsoft-Graph-Connect/blob/master/app/src/main/java/com/microsoft/office365/connectunified/RESTHelper.java) class provides a method for injecting an authorization header into every REST call the sample makes. It uses the access token provided by the authentication manager.
 
 ```android
        //This method catches outgoing REST calls and injects the Authorization and host headers before
@@ -223,7 +223,7 @@ The [RESTHelper.java](https://github.com/OfficeDev/O365-Android-Unified-API-Conn
         };
 ```
 ### UnifiedAPIController class
-The [UnifiedAPIController.java](https://github.com/OfficeDev/O365-Android-Unified-API-Connect-Preview/blob/master/app/src/main/java/com/microsoft/office365/connectunified/UnifiedAPIController.java) class generates the REST request in the `sendMail()` method.
+The [UnifiedAPIController.java](https://github.com/OfficeDev/O365-Android-Microsoft-Graph-Connect/blob/master/app/src/main/java/com/microsoft/office365/connectunified/UnifiedAPIController.java) class generates the REST request in the `sendMail()` method.
 
 
 ```android
@@ -255,7 +255,7 @@ The [UnifiedAPIController.java](https://github.com/OfficeDev/O365-Android-Unifie
 
 ```
 ### The UnifiedAPIService interface
-The [UnifiedAPIService.java](https://github.com/OfficeDev/O365-Android-Unified-API-Connect-Preview/blob/master/app/src/main/java/com/microsoft/office365/connectunified/UnifiedAPIService.java) interface provides method signatures for the REST calls made by the sample using Retrofit annotations.
+The [UnifiedAPIService.java](https://github.com/OfficeDev/O365-Android-Microsoft-Graph-Connect/blob/master/app/src/main/java/com/microsoft/office365/connectunified/UnifiedAPIService.java) interface provides method signatures for the REST calls made by the sample using Retrofit annotations.
 
 ```android
     @POST("/me/sendMail")
@@ -268,7 +268,7 @@ The [UnifiedAPIService.java](https://github.com/OfficeDev/O365-Android-Unified-A
 ```
 
 ## Next steps
-The Microsoft Unified API is a very powerful, unifiying API that can be used to interact with all kinds of Microsoft data. Check out the [API reference](https://msdn.microsoft.com/office/office365/howto/office-365-unified-api-reference) to explore what else you can accomplish with the Microsoft Unified API.
+The Microsoft Graph API is a very powerful, unifiying API that can be used to interact with all kinds of Microsoft data. Check out the [API reference](https://msdn.microsoft.com/office/office365/howto/office-365-unified-api-reference) to explore what else you can accomplish with the Microsoft Unified API.
 
 We've published many Android samples for Office 365. Each of these samples build on the concepts we introduce in the Connect sample. If you want to do more with your Android apps, see [more of our Android samples for Office 365](https://github.com/OfficeDev?utf8=%E2%9C%93&query=-Android) in the Office GitHub organization.
  
