@@ -2,10 +2,6 @@
 
 This article explains how a simple Android app connects a user to Office 365 and sends an email by making a REST call to Microsoft Graph. The [Office 365 Android Connect sample using Microsoft Graph](https://github.com/OfficeDev/O365-Android-Microsoft-Graph-Connect) sample implements the concepts outlined in this article.
 
-The following image shows the sample app send mail activity that appears after a user has connected to Office 365.
-
-![Office 365 Android Microsoft Graph API Connect sample screenshot](https://github.com/OfficeDev/office-content-pr/blob/master/rest-api/Microsoft.Graph/conceptual-topics/connect-step-by-step-walkthroughs/images/AndroidConnect.png)
-
 ## Overview
 
 To call the Microsoft Graph API, the [Office 365 Android Connect sample](https://github.com/OfficeDev/O365-Android-Microsoft-Graph-Connect) completes the following tasks.
