@@ -20,7 +20,7 @@ Before you can start working with Office 365, you need to register your applicat
 
 See  [Manually register your app with Azure AD so it can access Office 365 APIs](https://msdn.microsoft.com/en-us/office/office365/howto/add-common-consent-manually) for instructions, keep in mind the following details.
 
-* Configure the **Delegated permissions** that your app requires. The Connect sample requires **Send mail as signed-in user** permission.
+* Configure the **Delegated permissions** that your app requires. The Connect sample requires **Send mail as a user** permission.
 
 Take note of the following values in the **Configure** page of your Azure application.
 
