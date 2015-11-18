@@ -1,6 +1,6 @@
 # Call the Microsoft Graph API in an Android app
 
-This article explains how a simple Android app connects a user to Office 365 and sends an email by making a REST call to the Microsoft Unified API. The [Office 365 Android Connect sample using Microsoft Unified Endpoint](https://github.com/OfficeDev/O365-Android-Unified-API-Connect-Preview) sample implements the concepts outlined in this article.
+This article explains how a simple Android app connects a user to Office 365 and sends an email by making a REST call to Microsoft Graph. The [Office 365 Android Connect sample using Microsoft Graph](https://github.com/OfficeDev/O365-Android-Microsoft-Graph-Connect) sample implements the concepts outlined in this article.
 
 The following image shows the sample app send mail activity that appears after a user has connected to Office 365.
 
